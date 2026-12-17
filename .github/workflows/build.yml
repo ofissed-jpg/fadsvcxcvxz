@@ -6,22 +6,14 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
-    env:
-      THEOS: ${{ github.workspace }}/theos
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
-      - name: Theos
-        run: |
-          git clone --recursive --depth 1 https://github.com/theos/theos.git "$THEOS"
-          curl -L -o sdks.zip https://github.com/theos/sdks/archive/refs/heads/master.zip
-          unzip -q sdks.zip
-          mkdir -p "$THEOS/sdks"
-          cp -r sdks-master/*.sdk "$THEOS/sdks/"
-
-      - name: deps
-        run: brew install dpkg ldid
+      - name: Setup Theos
+        uses: beerpiss/theos-action@v1
+        with:
+          cache: true
 
       - name: build
         run: make package FINALPACKAGE=1
