@@ -207,7 +207,7 @@ static void PZInstallGesture(void) {
     PZLoad();
 
     Method m = class_getInstanceMethod([UILabel class], @selector(setText:));
-    PZOrigSetText = (void *)method_getImplementation(m);
+    PZOrigSetText = (void (*)(id, SEL, NSString *))method_getImplementation(m);
     method_setImplementation(m, (IMP)PZSetText);
 
     [[NSNotificationCenter defaultCenter] addObserverForName:NSUserDefaultsDidChangeNotification
