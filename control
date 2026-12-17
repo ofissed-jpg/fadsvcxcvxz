@@ -1,0 +1,9 @@
+Package: ru.venice.ozonprank
+Name: OzonPrank
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Демонстрационная подмена отображаемого баланса в Ozon Банке
+Maintainer: local
+Author: local
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
