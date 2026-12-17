@@ -6,8 +6,6 @@ TWEAK_NAME = OzonPrank
 OzonPrank_FILES = Tweak.xm
 OzonPrank_FRAMEWORKS = UIKit
 
-Filter = ru.ozon.fintech.finance
-
 include $(THEOS)/makefiles/common.mk
 include $(THEOS_MAKE_PATH)/tweak.mk
 
